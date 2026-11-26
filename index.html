@@ -695,6 +695,34 @@
               <a class="btn x-outline" href="https://www.instagram.com/taisanstudio?fqnt=MXFkdnA4M3hpNnJhNA==" target="_blank" rel="noopener">Instagram da Taisan</a>
             </div>
           </div>
+                  <div class="x-reel">
+            <div class="x-reel__player">
+              <video id="x-depo4-video" controls playsinline preload="metadata" aria-label="Depoimento: Ícaro, afiliado Hub e empresário">
+                <source src="video-icaro.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="x-reel__poster" id="x-depo4-poster" aria-label="Reproduzir depoimento">
+                <img src="video-icaro-poster.jpg" alt="" />
+                <span class="x-reel__play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="x-depo__caption">Afiliado Hub <strong>Ícaro</strong> · empresário</p>
+            <script>
+              (function () {
+                var v = document.getElementById("x-depo4-video");
+                var p = document.getElementById("x-depo4-poster");
+                if (!v || !p) return;
+                function hide() { p.hidden = true; }
+                p.addEventListener("click", function () {
+                  hide();
+                  try {
+                    var r = v.play();
+                    if (r && typeof r.catch === "function") r.catch(function () {});
+                  } catch (e) {}
+                });
+                v.addEventListener("play", hide);
+              })();
+            </script>
+          </div>
         </section>
 
         <section class="section" id="perguntas" data-nav="Perguntas">
