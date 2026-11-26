@@ -267,6 +267,7 @@
       }
       .x-reel__poster:focus-visible { outline: 2px solid var(--x-green); outline-offset: -2px; }
       .x-reel .links { justify-content: center; }
+      .x-depo__caption { margin: 0; text-align: center; }
       .btn.x-outline { color: var(--x-green); border-color: var(--x-green); }
       .btn.x-outline:hover { background: rgb(34 197 94 / 0.12); }
     </style>
@@ -593,6 +594,44 @@
             <p class="callout__lead"><strong>Mais estabilidade = mais vídeos aprovados.</strong> O Hub Cap é opcional; o Starter Kit grátis já permite gravar.</p>
             <a class="btn x-primary" href="https://meli.la/1P7VGNa" target="_blank" rel="noopener">Comprar Hub Cap no Mercado Livre</a>
           </aside>
+        </section>
+
+        <section class="section" id="depoimentos" data-nav="Depoimentos">
+          <div class="head">
+            <p class="head__eyebrow">Depoimentos</p>
+            <h2>Quem já faz parte conta como é 💬</h2>
+          </div>
+          <div class="x-reel">
+            <div class="x-reel__player">
+              <video id="x-depo-video" controls playsinline preload="metadata" aria-label="Depoimento: Lai Matos, afiliada Hub e influenciadora">
+                <source src="video-lai-matos.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="x-reel__poster" id="x-depo-poster" aria-label="Reproduzir depoimento">
+                <img src="video-lai-matos-poster.jpg" alt="" />
+                <span class="x-reel__play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="x-depo__caption">Afiliada Hub <strong>Lai Matos</strong> · influenciadora</p>
+            <script>
+              (function () {
+                var v = document.getElementById("x-depo-video");
+                var p = document.getElementById("x-depo-poster");
+                if (!v || !p) return;
+                function hide() { p.hidden = true; }
+                p.addEventListener("click", function () {
+                  hide();
+                  try {
+                    var r = v.play();
+                    if (r && typeof r.catch === "function") r.catch(function () {});
+                  } catch (e) {}
+                });
+                v.addEventListener("play", hide);
+              })();
+            </script>
+            <div class="links">
+              <a class="btn x-outline" href="https://www.instagram.com/laimattosofc?knvt=MTNuNnhlZXE3dWg2NQ==" target="_blank" rel="noopener">Instagram da Lai Matos</a>
+            </div>
+          </div>
         </section>
 
         <section class="section" id="perguntas" data-nav="Perguntas">
