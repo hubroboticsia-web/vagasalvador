@@ -697,6 +697,34 @@
           </div>
                   <div class="x-reel">
             <div class="x-reel__player">
+              <video id="x-depo7-video" controls playsinline preload="metadata" aria-label="Depoimento: Ícaro, afiliado Hub, empresário e proprietário da Gráfica Ilustre Concept">
+                <source src="video-icaro-2.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="x-reel__poster" id="x-depo7-poster" aria-label="Reproduzir depoimento">
+                <img src="video-icaro-2-poster.jpg" alt="" />
+                <span class="x-reel__play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="x-depo__caption">Afiliado Hub <strong>Ícaro</strong> · empresário, proprietário da Gráfica Ilustre Concept<br />Faturou <strong>R$ 4.700 em apenas 40 dias</strong>! Incrível!</p>
+            <script>
+              (function () {
+                var v = document.getElementById("x-depo7-video");
+                var p = document.getElementById("x-depo7-poster");
+                if (!v || !p) return;
+                function hide() { p.hidden = true; }
+                p.addEventListener("click", function () {
+                  hide();
+                  try {
+                    var r = v.play();
+                    if (r && typeof r.catch === "function") r.catch(function () {});
+                  } catch (e) {}
+                });
+                v.addEventListener("play", hide);
+              })();
+            </script>
+          </div>
+                  <div class="x-reel">
+            <div class="x-reel__player">
               <video id="x-depo4-video" controls playsinline preload="metadata" aria-label="Depoimento: Ícaro, afiliado Hub e empresário">
                 <source src="video-icaro.mp4" type="video/mp4" />
               </video>
