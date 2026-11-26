@@ -119,34 +119,20 @@
       }
       section.hero.x-hero::after { display: none; }
       .x-hero__media { margin: 0 auto; width: 100%; max-width: 1000px; display: grid; gap: 10px; padding: clamp(12px, 2.4vw, 24px) clamp(12px, 2.4vw, 24px) 0; }
-      .x-hero__frame { position: relative; width: 100%; border-radius: var(--r-l); overflow: hidden; aspect-ratio: 1376 / 768; }
-      .x-hero__frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
-      .x-hero__frame img.x-img-mob { display: none; }
-      .x-hero__frame::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background: linear-gradient(to right, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.5) 34%, rgb(0 0 0 / 0.15) 52%, transparent 62%);
-      }
+      .x-hero__frame { position: relative; width: 100%; border-radius: var(--r-l); overflow: hidden; display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: stretch; background: linear-gradient(135deg, #0f1a12, #111111); border: 1px solid rgb(255 255 255 / 0.06); }
+      .x-hero__frame img { display: block; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 38% top; grid-column: 2; grid-row: 1; }
       .x-overlay {
-        position: absolute;
-        z-index: 2;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 48%;
+        grid-column: 1;
+        grid-row: 1;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 10px;
-        padding: clamp(18px, 3vw, 36px);
+        gap: 14px;
+        padding: clamp(20px, 3.2vw, 40px);
         font-family: var(--sans);
-        font-size: clamp(15px, 1.7vw, 17px);
+        font-size: clamp(17px, 2vw, 21px);
         line-height: 1.45;
         color: #ffffff;
-        text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
       }
       .x-overlay p { margin: 0; }
       .x-overlay strong { color: var(--x-green); font-weight: var(--weight-bold); }
@@ -155,22 +141,8 @@
       section.hero.x-hero .hero__copy { width: 100%; max-width: 1000px; margin-inline: auto; padding-top: 20px; }
       @media (max-width: 768px) {
         .x-hero__media { padding: 12px 12px 0; justify-items: center; }
-        .x-hero__frame { max-width: 92vw; aspect-ratio: 3 / 4; }
-        .x-hero__frame img.x-img-desk { display: none; }
-        .x-hero__frame img.x-img-mob { display: block; }
-        .x-hero__frame::before {
-          background: linear-gradient(165deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.5) 26%, rgb(0 0 0 / 0.15) 44%, transparent 54%);
-        }
-        .x-overlay {
-          bottom: auto;
-          width: 92%;
-          max-height: 45%;
-          justify-content: flex-start;
-          gap: 5px;
-          padding: 12px 12px 0;
-          font-size: clamp(12.5px, 3.5vw, 14px);
-          line-height: 1.35;
-        }
+        .x-hero__frame { max-width: 94vw; grid-template-columns: 1.25fr 0.75fr; }
+        .x-overlay { gap: 9px; padding: 14px 10px 14px 14px; font-size: clamp(15px, 4vw, 16.5px); line-height: 1.38; }
         .x-hero__media .links, .x-hero__media figcaption { justify-self: stretch; max-width: 92vw; margin-inline: auto; width: 100%; }
       }
       .x-green { color: var(--x-green); }
@@ -280,8 +252,7 @@
         <section class="hero x-hero" id="inicio" data-nav="Início">
           <figure class="x-hero__media">
             <div class="x-hero__frame">
-              <img class="x-img-desk" src="hero-capa-desktop.jpg" alt="Hana Dandara usando o Hub Cap, suporte profissional de cabeça para celular" />
-              <img class="x-img-mob" src="hero-capa-mobile.jpg" alt="Hana Dandara usando o Hub Cap, suporte profissional de cabeça para celular" />
+              <img src="hero-capa.jpg" alt="Hana Dandara usando o Hub Cap, suporte profissional de cabeça para celular" />
               <div class="x-overlay">
                 <p>Oi!!! 👋🏼 Eu sou a <strong>Hana Dandara</strong>!</p>
                 <p>Criadora de conteúdo do Nordeste, com quase meio milhão de seguidores no Instagram mostrando restaurantes, hotéis e passeios. 🤗</p>
