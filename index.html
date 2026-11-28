@@ -262,7 +262,7 @@
               </div>
             </div>
             <div class="links">
-              <a class="btn x-primary" href="https://app.hub.xyz/r/hana30" target="_blank" rel="noopener">Cadastrar grátis com o código hana30</a>
+              <button type="button" class="btn x-primary" onclick="document.getElementById('lead').showModal()">Cadastre-se e receba uma mentoria grátis e amplie seus resultados!</button>
             </div>
             <figcaption>Imagem ilustrativa</figcaption>
           </figure>
@@ -846,6 +846,26 @@
           }
         });
       })();
+    </script>
+    <dialog id="lead" style="max-width:420px;width:92%;border:none;border-radius:16px;padding:24px;font:inherit">
+      <form id="leadForm">
+        <h2 style="margin:0 0 6px">Mentoria grátis</h2>
+        <p style="margin:0 0 14px">Cadastre-se e receba uma mentoria grátis e amplie seus resultados!</p>
+        <label style="display:block;margin-bottom:10px">Nome<br><input name="entry.2099240063" required autocomplete="name" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"></label>
+        <label style="display:block;margin-bottom:14px">WhatsApp com DDD<br><input name="entry.949782862" required type="tel" inputmode="tel" pattern="[0-9 ()+-]{10,}" autocomplete="tel" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"></label>
+        <button class="btn" type="submit">Enviar</button>
+        <button type="button" onclick="this.closest('dialog').close()" style="margin-left:8px;background:none;border:none;text-decoration:underline;cursor:pointer">Fechar</button>
+        <p id="leadMsg" style="margin:12px 0 0"></p>
+      </form>
+    </dialog>
+    <script>
+      document.getElementById('leadForm').addEventListener('submit',function(e){
+        e.preventDefault();var f=e.target,m=document.getElementById('leadMsg');
+        m.textContent='Enviando...';
+        fetch('https://docs.google.com/forms/d/e/1FAIpQLSdhGKwfvgNXye_ZHHwdBWU8lcUTKtGFIIaLckjH48OIqG_K0g/formResponse',{method:'POST',mode:'no-cors',body:new FormData(f)})
+        .then(function(){f.reset();m.textContent='Pronto! Em breve a Hana chama você no WhatsApp.';})
+        .catch(function(){m.textContent='Não deu certo. Tente de novo.';});
+      });
     </script>
   </body>
 </html>
