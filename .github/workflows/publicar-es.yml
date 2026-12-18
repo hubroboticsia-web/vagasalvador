@@ -1,0 +1,236 @@
+name: Publicar versión ES (temporal)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar páginas ES, hreflang, selector y sitemap
+        run: |
+          pip install -q markdown
+          python3 - <<'PY'
+          import re, os, json, html, textwrap
+          import markdown
+          BASE = 'https://vagasalvador.com.br'
+          PAIRS = [
+              ('/', '/es/'),
+              ('/ganhar-dinheiro-gravando-tarefas-domesticas/', '/es/ganar-dinero-grabando-tareas-domesticas/'),
+              ('/quanto-paga/', '/es/cuanto-paga/'),
+              ('/hub-capture-paga-mesmo/', '/es/hub-capture-paga-de-verdad/'),
+              ('/renda-extra-para-mulher/', '/es/ingreso-extra-para-mujeres/'),
+              ('/perguntas-frequentes/', '/es/preguntas-frecuentes/'),
+              ('/vagas-em-salvador-sem-experiencia/', '/es/trabajos-sin-experiencia/'),
+              ('/renda-extra-pelo-celular-bahia/', '/es/ingreso-extra-con-el-celular/'),
+          ]
+          PT = {es: pt for pt, es in PAIRS}
+          md = open('vagasalvador-version-espanol.md', encoding='utf-8').read()
+          parts = re.split(r'(?m)^# (?:Home en español|Página \d+:.*)$', md)
+          assert len(parts) >= 9, len(parts)
+          pages = []
+          for chunk in parts[1:9]:
+              chunk = chunk.split('\n# Cómo publicar')[0]
+              url = re.search(r'\*\*URL:\*\*\s*(\S+)', chunk).group(1)
+              title = re.search(r'\*\*Título:\*\*\s*(.+)', chunk).group(1).strip()
+              desc = re.search(r'\*\*Descripción:\*\*\s*(.+)', chunk).group(1).strip()
+              h1 = re.search(r'\*\*H1:\*\*\s*(.+)', chunk).group(1).strip()
+              body = re.split(r'\*\*H1:\*\*.*\n', chunk, maxsplit=1)[1]
+              rel = []
+              m = re.search(r'(?m)^\*\*Ver también:?\*\*:?\s*(.+)$', body)
+              if m:
+                  for item in m.group(1).split(' · '):
+                      mm = re.match(r'(.+?)\s*\((/es/[^)]+)\)', item.strip())
+                      if mm:
+                          rel.append((mm.group(1).strip(), mm.group(2)))
+                  body = body.replace(m.group(0), '')
+              body = re.sub(r'(?m)^\[Botón:.*\]\s*$', '', body)
+              body = re.sub(r'([^\n().·]{3,70}?)\s*\((/es/[^)]+)\)', r'[\1](\2)', body)
+              paras = [p.strip() for p in re.split(r'\n\s*\n', body) if p.strip()]
+              faq = []
+              for i, p in enumerate(paras[:-1]):
+                  if p.startswith('**') and p.endswith('**') and ('?' in p or p.startswith('**Vivo') or p.startswith('**Nunca')):
+                      ans = paras[i + 1]
+                      if not ans.startswith(('#', '-', '**', '|')) and len(ans) < 800:
+                          ans = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', ans).replace('**', '')
+                          faq.append((p.strip('*').strip(), ' '.join(ans.split())))
+              pages.append({'url': url, 'title': title, 'desc': desc, 'h1': h1, 'rel': rel, 'faq': faq,
+                            'html': markdown.markdown(body, extensions=['tables'])})
+          assert [p['url'] for p in pages] == [es for _, es in PAIRS], [p['url'] for p in pages]
+          CSS = textwrap.dedent('''\
+              :root{--bg:#0a0a0a;--fg:#f5f5f5;--mut:#a3a3a3;--line:#ffffff1f;--acc:#ff6b9d}
+              *{box-sizing:border-box}html{scroll-behavior:smooth}
+              body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+              .x-wrap{max-width:1000px;margin:0 auto;padding:118px 20px 64px}
+              .x-back{color:var(--mut);text-decoration:none;font-size:.9rem}.x-back:hover{color:#fff}
+              .x-lang{position:fixed;top:14px;right:14px;z-index:80;display:flex;gap:8px;align-items:center;background:rgba(10,10,10,.86);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.85rem;backdrop-filter:blur(8px)}
+              .x-lang a{color:#d4d4d4;text-decoration:none}.x-lang a.on{color:#fff;font-weight:700;text-decoration:underline}
+              .x-lang span{color:#525252}
+              @media(max-width:768px){.x-lang{top:72px}}
+              .x-page-h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;letter-spacing:-.02em;margin:18px 0 10px}
+              .x-lead{color:var(--mut);font-size:1.1rem;line-height:1.65;margin:0 0 8px}
+              .x-hero{width:100%;border-radius:20px;margin:22px 0 6px;display:block}
+              .prose{margin-top:26px}.prose p,.prose li{font-size:1.05rem;line-height:1.72;color:#d4d4d4}
+              .prose h2{font-size:1.55rem;line-height:1.25;margin:38px 0 12px;color:#fff}
+              .prose h3{font-size:1.2rem;margin:28px 0 10px;color:#fff}
+              .prose a{color:var(--acc)}
+              .prose table{width:100%;border-collapse:collapse;margin:18px 0;font-size:1rem}
+              .prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:#e5e5e5}
+              .prose th{background:#ffffff12;color:#fff}
+              .prose blockquote{margin:22px 0;padding:14px 18px;border-left:3px solid var(--acc);background:#ffffff08;border-radius:0 12px 12px 0}
+              .prose blockquote p{margin:0}
+              .x-code{margin:34px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:#ffffff08;text-align:center}
+              .x-code p{color:#d4d4d4;line-height:1.6;margin:0 0 8px}
+              .x-code strong.code{font-size:1.5rem;letter-spacing:.04em;color:#fff}
+              .x-cta{display:inline-block;margin-top:14px;padding:15px 30px;border-radius:999px;background:linear-gradient(90deg,#ec4899,#f97316);color:#fff;font-weight:700;text-decoration:none;font-size:1.05rem}
+              .x-related{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+              .x-related h2{font-size:1.25rem;margin:0 0 14px}
+              .x-related ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+              .x-related a{color:#e5e5e5;text-decoration:none}.x-related a:hover{color:var(--acc)}
+              .x-author{margin-top:34px;padding:18px;border:1px solid var(--line);border-radius:16px;color:#d4d4d4;line-height:1.65;font-size:.98rem}
+              .x-footer{max-width:1000px;margin:0 auto;padding:28px 20px 96px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;line-height:1.7}
+              .x-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px}
+              .x-footer a{color:#d4d4d4;text-decoration:none}.x-footer a:hover{color:#fff}
+              .x-ig{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:9px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px 18px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+              ''')
+          def lang_nav(pt, es, cur):
+              a = ' class="on" aria-current="true"'
+              return ('<nav class="x-lang" aria-label="Idioma">'
+                      f'<a href="{pt}"{a if cur == "pt" else ""}>PT</a><span>|</span>'
+                      f'<a href="{es}"{a if cur == "es" else ""}>ES</a></nav>')
+          FOOT = [('Inicio', '/es/'), ('Ganar dinero grabando tareas domésticas', '/es/ganar-dinero-grabando-tareas-domesticas/'),
+                  ('Cuánto paga', '/es/cuanto-paga/'), ('¿Hub Capture paga de verdad?', '/es/hub-capture-paga-de-verdad/'),
+                  ('Ingreso extra para mujeres', '/es/ingreso-extra-para-mujeres/'), ('Preguntas frecuentes', '/es/preguntas-frecuentes/'),
+                  ('Trabajos sin experiencia', '/es/trabajos-sin-experiencia/'), ('Ingreso extra con el celular', '/es/ingreso-extra-con-el-celular/')]
+          foot_links = ''.join(f'<a href="{u}">{html.escape(t)}</a>' for t, u in FOOT)
+          for p in pages:
+              pt, es = PT[p['url']], p['url']
+              graph = [
+                  {'@type': 'WebPage', '@id': BASE + es, 'url': BASE + es, 'name': p['title'],
+                   'description': p['desc'], 'inLanguage': 'es', 'isPartOf': {'@type': 'WebSite', 'url': BASE + '/'}},
+                  {'@type': 'BreadcrumbList', 'itemListElement': [
+                      {'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': BASE + '/es/'},
+                      {'@type': 'ListItem', 'position': 2, 'name': p['h1'], 'item': BASE + es}]},
+              ]
+              if len(p['faq']) >= 2:
+                  graph.append({'@type': 'FAQPage', 'inLanguage': 'es', 'mainEntity': [
+                      {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+                      for q, a in p['faq']]})
+              ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
+              rel = ''
+              if p['rel']:
+                  items = ''.join(f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in p['rel'])
+                  rel = f'<nav class="x-related" aria-label="Ver también"><h2>Ver también</h2><ul>{items}</ul></nav>'
+              hero = '<img class="x-hero" src="/hero-dandara-hubcap-v3.png" alt="Hana, afiliada de Hub Capture, grabando tareas domésticas con el celular" loading="eager">' if es == '/es/' else ''
+              back = '' if es == '/es/' else '<a class="x-back" href="/es/">← Volver al inicio</a>'
+              doc = f'''<!DOCTYPE html>
+          <html lang="es">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>{html.escape(p['title'])}</title>
+          <meta name="description" content="{html.escape(p['desc'], quote=True)}">
+          <link rel="canonical" href="{BASE}{es}">
+          <link rel="alternate" hreflang="pt-BR" href="{BASE}{pt}">
+          <link rel="alternate" hreflang="es" href="{BASE}{es}">
+          <link rel="alternate" hreflang="x-default" href="{BASE}/">
+          <meta name="robots" content="index,follow">
+          <meta property="og:type" content="website">
+          <meta property="og:site_name" content="Vaga Salvador · Hub Capture">
+          <meta property="og:locale" content="es_ES">
+          <meta property="og:title" content="{html.escape(p['title'], quote=True)}">
+          <meta property="og:description" content="{html.escape(p['desc'], quote=True)}">
+          <meta property="og:url" content="{BASE}{es}">
+          <meta property="og:image" content="{BASE}/og-vagasalvador.jpg">
+          <meta name="twitter:card" content="summary_large_image">
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+          <link rel="stylesheet" href="/hark.css">
+          <link rel="stylesheet" href="/hark-hero.css">
+          <style>{CSS}</style>
+          <script type="application/ld+json">{ld}</script>
+          </head>
+          <body>
+          <header class="nav glass" data-auto></header>
+          {lang_nav(pt, es, 'es')}
+          <main class="x-wrap">
+          <section id="inicio" data-nav="Inicio" data-nav-label="Inicio">
+          {back}
+          <h1 class="x-page-h1">{html.escape(p['h1'])}</h1>
+          <p class="x-lead">{html.escape(p['desc'])}</p>
+          {hero}
+          <div class="prose">
+          {p['html']}
+          </div>
+          <div class="x-code">
+          <p>¿Quieres empezar? Regístrate con el código de Hana:</p>
+          <p><strong class="code">hana30</strong></p>
+          <a class="x-cta" href="https://app.hub.xyz/r/hana30" target="_blank" rel="noopener">Registrarme gratis en Hub Capture</a>
+          </div>
+          {rel}
+          <aside class="x-author"><strong>Sobre la autora:</strong> Hana Dandara es afiliada de Hub Capture en Salvador, Brasil, y ayuda a personas de toda América Latina a empezar a grabar. Habla con ella por Instagram: <a href="https://ig.me/m/hana_dandara" target="_blank" rel="noopener">@hana_dandara</a>.</aside>
+          </section>
+          </main>
+          <footer class="x-footer">
+          <nav aria-label="Páginas en español">{foot_links}</nav>
+          <p>Vaga Salvador es una página de afiliada de Hub Capture. El pago depende de las horas aprobadas en la revisión de calidad. Los valores son en dólares (US$ 3 a US$ 13,50 por hora aprobada). La plataforma oficial es <a href="https://hub.xyz" target="_blank" rel="noopener">hub.xyz</a>.</p>
+          </footer>
+          <a class="x-ig" href="https://ig.me/m/hana_dandara" target="_blank" rel="noopener" aria-label="Habla con Hana por Instagram">◎ Habla con Hana</a>
+          <script src="/hark.js" defer></script>
+          </body>
+          </html>
+          '''
+              path = es.strip('/') + '/index.html'
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              open(path, 'w', encoding='utf-8').write(doc)
+              print('ES', path, 'faq', len(p['faq']))
+          LANG_CSS = ('.x-lang{position:fixed;top:14px;right:14px;z-index:80;display:flex;gap:8px;align-items:center;'
+                      'background:rgba(10,10,10,.86);border:1px solid #ffffff2e;border-radius:999px;padding:7px 14px;'
+                      'font-size:.85rem;font-family:Inter,system-ui,sans-serif;backdrop-filter:blur(8px)}'
+                      '.x-lang a{color:#d4d4d4;text-decoration:none}.x-lang a.on{color:#fff;font-weight:700;text-decoration:underline}'
+                      '.x-lang span{color:#525252}@media(max-width:768px){.x-lang{top:72px}}')
+          for pt, es in PAIRS:
+              path = 'index.html' if pt == '/' else pt.strip('/') + '/index.html'
+              s = open(path, encoding='utf-8').read()
+              if 'hreflang' not in s:
+                  links = (f'\n<link rel="alternate" hreflang="pt-BR" href="{BASE}{pt}">'
+                           f'\n<link rel="alternate" hreflang="es" href="{BASE}{es}">'
+                           f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/">')
+                  s, n = re.subn(r'(<link rel="canonical"[^>]*>)', r'\1' + links, s, count=1)
+                  assert n == 1, path
+              if 'x-lang' not in s:
+                  sel = '<style>' + LANG_CSS + '</style>' + lang_nav(pt, es, 'pt')
+                  s, n = re.subn(r'(<header class="nav glass" data-auto></header>)', r'\1\n' + sel, s, count=1)
+                  if n == 0:
+                      s, n = re.subn(r'(<body[^>]*>)', r'\1\n' + sel, s, count=1)
+                  assert n == 1, path
+              open(path, 'w', encoding='utf-8').write(s)
+              print('PT', path)
+          prio = {'/': '1.0', '/es/': '0.9', '/quanto-paga/': '0.8', '/es/cuanto-paga/': '0.8'}
+          out = ['<?xml version="1.0" encoding="UTF-8"?>',
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+          for pt, es in PAIRS:
+              for loc in (pt, es):
+                  out.append('  <url>')
+                  out.append(f'    <loc>{BASE}{loc}</loc>')
+                  out.append('    <lastmod>2026-12-18</lastmod>')
+                  out.append('    <changefreq>monthly</changefreq>')
+                  out.append(f'    <priority>{prio.get(loc, "0.7")}</priority>')
+                  out.append(f'    <xhtml:link rel="alternate" hreflang="pt-BR" href="{BASE}{pt}"/>')
+                  out.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{BASE}{es}"/>')
+                  out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/"/>')
+                  out.append('  </url>')
+          out.append('</urlset>')
+          open('sitemap.xml', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+          for f in ('vagasalvador-version-espanol.md', '.github/workflows/publicar-es.yml'):
+              if os.path.exists(f):
+                  os.remove(f)
+          print('OK')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publica versão em espanhol em /es/: 8 páginas, seletor PT|ES, hreflang e sitemap"
+          git push
