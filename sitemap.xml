@@ -1,51 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vagasalvador.com.br/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/es/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
   </url>
   <url>
     <loc>https://vagasalvador.com.br/ganhar-dinheiro-gravando-tarefas-domesticas/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/ganhar-dinheiro-gravando-tarefas-domesticas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/ganar-dinero-grabando-tareas-domesticas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/es/ganar-dinero-grabando-tareas-domesticas/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/ganhar-dinheiro-gravando-tarefas-domesticas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/ganar-dinero-grabando-tareas-domesticas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
   </url>
   <url>
     <loc>https://vagasalvador.com.br/quanto-paga/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/quanto-paga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/cuanto-paga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/es/cuanto-paga/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/quanto-paga/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/cuanto-paga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
   </url>
   <url>
     <loc>https://vagasalvador.com.br/hub-capture-paga-mesmo/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/hub-capture-paga-mesmo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/hub-capture-paga-de-verdad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/es/hub-capture-paga-de-verdad/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/hub-capture-paga-mesmo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/hub-capture-paga-de-verdad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
   </url>
   <url>
     <loc>https://vagasalvador.com.br/renda-extra-para-mulher/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/renda-extra-para-mulher/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/ingreso-extra-para-mujeres/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
   </url>
   <url>
-    <loc>https://vagasalvador.com.br/vagas-em-salvador-sem-experiencia/</loc>
+    <loc>https://vagasalvador.com.br/es/ingreso-extra-para-mujeres/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vagasalvador.com.br/renda-extra-pelo-celular-bahia/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/renda-extra-para-mulher/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/ingreso-extra-para-mujeres/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
   </url>
   <url>
     <loc>https://vagasalvador.com.br/perguntas-frequentes/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/perguntas-frequentes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/preguntas-frecuentes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/es/preguntas-frecuentes/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/perguntas-frequentes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/preguntas-frecuentes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/vagas-em-salvador-sem-experiencia/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/vagas-em-salvador-sem-experiencia/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/trabajos-sin-experiencia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/es/trabajos-sin-experiencia/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/vagas-em-salvador-sem-experiencia/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/trabajos-sin-experiencia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/renda-extra-pelo-celular-bahia/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/renda-extra-pelo-celular-bahia/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/ingreso-extra-con-el-celular/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
+  </url>
+  <url>
+    <loc>https://vagasalvador.com.br/es/ingreso-extra-con-el-celular/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vagasalvador.com.br/renda-extra-pelo-celular-bahia/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vagasalvador.com.br/es/ingreso-extra-con-el-celular/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vagasalvador.com.br/"/>
   </url>
 </urlset>
