@@ -158,7 +158,7 @@
 
 /* @component shelf on a phone */
 /* The shelf never shows one card per row: two cards share a row once --photo-card-min no longer fits twice.
-   On a page held upright, while the shelf is no wider than 767px (below the kit's switch to three
+   On a page held upright, while the shelf is no wider than 767px (below the section’s switch to three
    cards), the cards become tiles, two per row: one photo, the rank, the name, the price and the Hark
    button. --photo-card-tile tells hark-cards.js to open a tapped tile's whole card in a sheet. */
 .shelf {

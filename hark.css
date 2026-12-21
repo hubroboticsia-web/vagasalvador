@@ -5,7 +5,7 @@
    spacing; 761px, from which two-up components (stats, checklists, pairs) sit side by side; and 900px,
    from which heads, steps, timelines, cards and the hero's callout take their desktop layout. Media
    queries cannot read custom properties, so each query writes one side of those widths, and
-   TestKitStylesheetsShareThreeBreakpoints holds every kit file to them. */
+   TestKitStylesheetsShareThreeBreakpoints holds every file to them. */
 :root {
   color-scheme: light dark;
 

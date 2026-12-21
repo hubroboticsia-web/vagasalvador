@@ -91,7 +91,7 @@
 .photo-card__dots i.is-on {
   opacity: 1;
 }
-/* The kit owns the card's frame and the page owns its middle: the name and price always come first,
+/* The section owns the card's frame and the page owns its middle: the name and price always come first,
    and the foot (the Hark button, then the store link) always comes last, pushed to the bottom so a
    row's feet line up. Every other part keeps the order the markup gives it. */
 .photo-card__body {
