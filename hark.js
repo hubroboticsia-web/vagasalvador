@@ -176,3 +176,21 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* digitalizzia: links das lojas levam ao cadastro (baixar o app so apos cadastrar) */
+(function () {
+  "use strict";
+  function rewriteStoreLinks() {
+    document.querySelectorAll('a[href*="apps.apple.com"], a[href*="play.google.com"]').forEach(function (a) {
+      a.href = "https://app.hub.xyz/r/hana30";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    });
+  }
+  function initStoreLinks() {
+    rewriteStoreLinks();
+    new MutationObserver(rewriteStoreLinks).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initStoreLinks);
+  else initStoreLinks();
+})();
