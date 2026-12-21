@@ -60,6 +60,9 @@
   --size-small: 14px;
   --size-body: 15px;
   --size-prose: 16px;
+
+/* menu limpo: nome e PT/ES visiveis */
+header a,header span,.nav a,.nav span{color:#fff!important}header .digitalizzia-pill,.nav .digitalizzia-pill{color:#f5c542!important}header a[href*="app.hub.xyz"],.nav a[href*="app.hub.xyz"]{color:#fff!important}@media(max-width:400px){header a,header span,.nav a,.nav span{white-space:nowrap}}
   --size-heading: 20px;
   --size-figure: clamp(24px, 3vw, 32px);
   --size-title: clamp(26px, 3vw, 32px);
